@@ -61,7 +61,7 @@ export default function Home() {
               download
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass font-medium text-sm hover:bg-card transition-all"
             >
-              Download CV
+              Download Resume
             </a>
             <a
               href="#about"

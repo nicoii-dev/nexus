@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { GoHomeFill, GoPerson, GoBriefcase } from "react-icons/go";
+import { GoHomeFill, GoPerson, GoBriefcase, GoWorkflow } from "react-icons/go";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 
 const navItems = [
   { id: "hero", label: "Home", icon: GoHomeFill },
   { id: "about", label: "About", icon: GoPerson },
-  { id: "resume", label: "Resume", icon: GoPerson },
+  { id: "resume", label: "Resume", icon: GoWorkflow },
   { id: "projects", label: "Projects", icon: GoBriefcase },
 ];
 

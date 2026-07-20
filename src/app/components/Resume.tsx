@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaUserGraduate, FaBriefcase } from "react-icons/fa";
+import { GraduationCap, Briefcase } from "lucide-react";
 import { GoArrowDown } from "react-icons/go";
 
 interface TimelineItem {
   type: "education" | "experience";
-  icon: typeof FaUserGraduate;
+  icon: typeof GraduationCap;
   title: string;
   subtitle: string;
   period: string;
@@ -16,32 +16,49 @@ interface TimelineItem {
 const timeline: TimelineItem[] = [
   {
     type: "education",
-    icon: FaUserGraduate,
+    icon: GraduationCap,
     title: "Bachelor of Science in Information Technology",
     subtitle: "Cagayan de Oro College, Philippines",
     period: "2014 - 2019",
   },
   {
     type: "experience",
-    icon: FaBriefcase,
-    title: "Fligno Software Philippines, Inc",
-    subtitle: "Software Engineer",
-    period: "Sep 2021 - Feb 2025",
+    icon: Briefcase,
+    title: "Tito Solutions PH Inc.",
+    subtitle: "Full-stack Developer",
+    period: "Mar 2025 - Present",
     details: [
-      "Built and maintained web applications using React, Next.js, and Laravel",
-      "Developed mobile applications with React Native",
-      "Collaborated with cross-functional teams on agile projects",
+      "Designed and developed a Learning Management System (LMS) using NodeJS for the backend and a modern NextJS framework for the frontend, delivering a scalable and maintainable application architecture.",
+      "Integrated frontend and backend services efficiently, ensuring smooth data flow and optimized performance across the application.",
+      "Implemented reusable components and clean architecture patterns to improve code readability, scalability, and long-term maintainability.",
+      "Collaborated in planning features, refining requirements, and continuously improving system functionality based on user feedback and evolving product needs.",
     ],
   },
   {
     type: "experience",
-    icon: FaBriefcase,
-    title: "Freelance",
-    subtitle: "Fullstack Developer",
-    period: "March 2025 - Present",
+    icon: Briefcase,
+    title: "Fligno Software Philippines Inc.",
+    subtitle: "Software Engineer",
+    period: "Sep 2019 - Feb 2025",
     details: [
-      "Delivering end-to-end web and mobile solutions for clients",
-      "Architecting scalable systems with modern tech stacks",
+      "Analyzed business and user requirements to design and develop scalable software solutions, translating functional needs into detailed technical specifications.",
+      "Developed, tested, and maintained responsive web and mobile applications using React.js, Next.js, Tailwind CSS, and React Native, delivering high-quality, user-friendly solutions.",
+      "Optimized application performance by analyzing, refactoring, and debugging code to improve reliability, maintainability, and overall efficiency.",
+      "Conducted comprehensive testing, identified and resolved software defects, and implemented fixes to ensure application stability, quality, and a seamless user experience.",
+    ],
+  },
+  {
+    type: "experience",
+    icon: Briefcase,
+    title: "Nibble Dev Team",
+    subtitle: "Full-stack Developer/Co-Founder",
+    period: "May 2022 - Dec 2023",
+    details: [
+      "Developed a subscription-based web application for SEO-optimized content publishing and management.",
+      "Structured front-end development, ensuring a cohesive and user-friendly interface.",
+      "Developed and maintained a responsive website that is usable across multiple devices.",
+      "Integrated the Stripe payment gateway.",
+      "Built a RESTful API using PHP Laravel.",
     ],
   },
 ];
@@ -133,7 +150,7 @@ export default function Resume() {
             download
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-all glow group"
           >
-            Download CV
+            Download Resume
             <GoArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
           </a>
         </div>
