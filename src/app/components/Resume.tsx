@@ -26,7 +26,7 @@ const timeline: TimelineItem[] = [
     icon: Briefcase,
     title: "Tito Solutions PH Inc.",
     subtitle: "Full-stack Developer",
-    period: "Mar 2025 - Present",
+    period: "Mar 2025 - Aug 2026",
     details: [
       "Designed and developed a Learning Management System (LMS) using NodeJS for the backend and a modern NextJS framework for the frontend, delivering a scalable and maintainable application architecture.",
       "Integrated frontend and backend services efficiently, ensuring smooth data flow and optimized performance across the application.",
