@@ -17,35 +17,18 @@ export const metadata: Metadata = {
   title: "Arjohn Ely | Full Stack Developer",
   description:
     "Full Stack Developer specializing in React, Next.js, TypeScript, and Laravel. Building modern, scalable web and mobile applications.",
-  keywords: [
-    "Arjohn Ely",
-    "Full Stack Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Laravel",
-    "Portfolio",
-  ],
+  keywords: ["Arjohn Ely", "Full Stack Developer", "React", "Next.js", "TypeScript", "Laravel", "Portfolio"],
   openGraph: {
     title: "Arjohn Ely | Full Stack Developer",
-    description:
-      "Full Stack Developer specializing in React, Next.js, TypeScript, and Laravel.",
+    description: "Full Stack Developer specializing in React, Next.js, TypeScript, and Laravel.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }

@@ -1,11 +1,10 @@
+"use client";
+
 import Icon from "@/lib/icon";
 import Link from "next/link";
-import { GoLinkExternal, GoRepo } from "react-icons/go";
+import { GoArrowUpRight, GoRepo } from "react-icons/go";
 
-interface GithubInterface {
-  frontend: string;
-  backend: string;
-}
+interface GithubInterface { frontend: string; backend: string; }
 
 export interface ItemInterface {
   name: string;
@@ -17,90 +16,67 @@ export interface ItemInterface {
   link: string;
 }
 
-interface ProjectInterface {
-  item: ItemInterface;
-  index: number;
-}
+interface ProjectInterface { item: ItemInterface; index: number; }
 
 export const ProjectItem = ({ item, index }: ProjectInterface) => {
   return (
-    <div
-      className="group relative glass rounded-2xl overflow-hidden transition-all duration-500 hover:glow-cyan"
-      style={{ animationDelay: `${index * 150}ms` }}
+    <article
+      className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/40 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_30px_80px_-30px_rgba(99,102,241,.35)]"
+      style={{ transitionDelay: `${Math.min(index, 4) * 60}ms` }}
     >
-      <div className="relative aspect-video overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.04]"
           style={{ backgroundImage: `url(${item.image})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/35 to-transparent" />
+        <div className="absolute inset-0 bg-primary/0 transition-colors duration-500 group-hover:bg-primary/5" />
 
-        <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-          {item.type === "mobile" ? (
-            <Link
-              href={item.link}
-              target="_blank"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass text-xs font-medium text-foreground hover:text-primary transition-colors"
-            >
-              <GoLinkExternal className="w-3.5 h-3.5" />
-              App Store
-            </Link>
-          ) : (
-            <Link
-              href={item.link}
-              target="_blank"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass text-xs font-medium text-foreground hover:text-primary transition-colors"
-            >
-              <GoLinkExternal className="w-3.5 h-3.5" />
-              Live Demo
-            </Link>
-          )}
+        <div className="absolute left-4 top-4">
+          <span className="rounded-full border border-border/70 bg-background/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[.16em] text-muted-foreground backdrop-blur">
+            {item.type}
+          </span>
         </div>
 
-        <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
-          {item.madeWith.map((tech) => (
-            <span
-              key={tech}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg glass text-xs text-muted-foreground"
-            >
-              <span className="w-3.5 h-3.5">{Icon(tech)}</span>
-              {tech.charAt(0).toUpperCase() + tech.slice(1)}
-            </span>
-          ))}
-        </div>
+        <Link
+          href={item.link}
+          target="_blank"
+          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-foreground opacity-0 backdrop-blur transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100 hover:border-primary/40"
+        >
+          {item.type === "mobile" ? "App" : "Live"} <GoArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
       <div className="p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+        <div className="mb-3 flex flex-wrap gap-2">
+          {item.madeWith.map((tech) => (
+            <span key={tech} className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/40 px-2.5 py-1 text-[11px] text-muted-foreground">
+              <span className="h-3.5 w-3.5">{Icon(tech)}</span>
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
           {item.name}
         </h3>
-        <p className="text-sm text-muted-foreground/80 leading-relaxed line-clamp-3">
-          {item.description}
-        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">{item.description}</p>
 
-        <div className="flex items-center gap-3 mt-4 pt-4 border-t border-border">
-          {item.github.frontend && (
-            <Link
-              href={item.github.frontend}
-              target="_blank"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              <GoRepo className="w-4 h-4" />
-              Frontend
-            </Link>
-          )}
-          {item.github.backend && (
-            <Link
-              href={item.github.backend}
-              target="_blank"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              <GoRepo className="w-4 h-4" />
-              Backend
-            </Link>
-          )}
-        </div>
+        {(item.github.frontend || item.github.backend) && (
+          <div className="mt-5 flex items-center gap-4 border-t border-border/60 pt-4">
+            {item.github.frontend && (
+              <Link href={item.github.frontend} target="_blank" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <GoRepo className="h-4 w-4" /> Frontend
+              </Link>
+            )}
+            {item.github.backend && (
+              <Link href={item.github.backend} target="_blank" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <GoRepo className="h-4 w-4" /> Backend
+              </Link>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 };

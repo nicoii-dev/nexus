@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Reveal from "./Reveal";
 import { ItemInterface, ProjectItem } from "./ProjectsItem";
 
 const projects: ItemInterface[] = [
   {
     name: "PhALGA Mobile",
     description:
-      "Phalga is a modern mobile platform designed to connect, inform, and engage communities and organizations. It provides a centralized space where users can explore upcoming events, access important documents, and participate in interactive discussions — all in one convenient app.",
+      "A modern mobile platform for communities and organizations to explore events, access documents, and participate in discussions in one app.",
     image: "/img/phalgamobile.png",
     github: { frontend: "", backend: "" },
     madeWith: ["react", "typescript", "laravel"],
@@ -17,7 +17,7 @@ const projects: ItemInterface[] = [
   {
     name: "Sparc Mobile",
     description:
-      "Effortless rent payments within your apartment building. All maintenance requests are just one click away. Sparc integrates resident events, fitness classes, and community conversations. Whether it's dog walking, massage therapy, or any other custom service, Sparc makes it easy to book and enjoy personalized care, tailored to your lifestyle-all from the convenience of your phone.",
+      "Resident platform for rent payments, maintenance requests, community events, and booking personalized services from one mobile experience.",
     image: "/img/sparc_figma.png",
     github: { frontend: "https://github.com/nicoii-dev/sparc_mobile", backend: "" },
     madeWith: ["react", "graphql", "typescript"],
@@ -27,7 +27,7 @@ const projects: ItemInterface[] = [
   {
     name: "News Network",
     description:
-      "Want to increase your website ranking? The news network is the best website for you. The news network web app lets you create an article, embed your website link, and post it to more than 1,000 websites available. You can select 400 different categories where you find your website link fits. It is a subscription-based monthly membership with flexible plans.",
+      "Subscription web app for SEO-optimized content publishing and distribution across a large network of sites and categories.",
     image: "/img/newsnetwork.png",
     github: { frontend: "https://github.com/nicoii-dev/newsnetwork", backend: "" },
     madeWith: ["react", "typescript", "laravel"],
@@ -37,7 +37,7 @@ const projects: ItemInterface[] = [
   {
     name: "JoltPay",
     description:
-      "Jolt Pay is a game-changing point of sale (POS) software, designed to simplify taking orders and payments for web food and goods services. As a progressive point of sales software, Jolt Pay redefines the ordering and purchasing experience, enhancing your customer engagement and driving your business growth. With the power of pre-ordering, location services, loyalty programs, push notifications, and detailed analytics, you gain the tools to forecast and scale your business growth effectively.",
+      "POS software for web food and goods services with pre-ordering, loyalty, notifications, and analytics for business growth.",
     image: "/img/joltpay.png",
     github: { frontend: "https://github.com/nicoii-dev/joltpay", backend: "" },
     madeWith: ["react", "next", "graphql", "typescript"],
@@ -45,9 +45,9 @@ const projects: ItemInterface[] = [
     link: "https://joltpay.com.au/",
   },
   {
-    name: "Alumni App (thesis project)",
+    name: "Alumni App",
     description:
-      "Alumni App is a school-based tracer system designed to keep track of graduates and their career progress. Alumni can log in using their student ID and complete a quick registration process. For security, an SMS OTP verification will be required. With this app, the school can monitor alumni employment status—whether they are employed, unemployed, or actively seeking jobs. Additionally, multiple administrators can manage the platform, post job opportunities, and share important school announcements, ensuring alumni stay connected and informed.",
+      "School-based tracer system for monitoring alumni career progress, with secure verification, job postings, and admin management.",
     image: "/img/ustp.png",
     github: { frontend: "https://github.com/nicoii-dev/ustp_alumni_react_web", backend: "https://github.com/nicoii-dev/ustp_alumni_laravel_api" },
     madeWith: ["react", "laravel"],
@@ -57,58 +57,33 @@ const projects: ItemInterface[] = [
   {
     name: "Oasis Dental Call Center",
     description:
-      "The Oasis Dental Call Center is currently in its inception phase, having been conceived through the collaboration of the Gabucan brothers. Its primary goal is to elevate the overall patient experience within the realm of dental practice, laying the groundwork for synergistic and innovative solutions.",
+      "A dental call center platform focused on improving patient experience through collaborative and innovative digital workflows.",
     image: "/img/oasis.png",
     github: { frontend: "https://github.com/nicoii-dev/oasisdentalcallcenter", backend: "" },
     madeWith: ["react", "graphql"],
     type: "web",
-    link: "https://oasisdentalcallcenter.vercel.app/",
-  },
-  {
-    name: "Responsive Table",
-    description:
-      "The web application displays a list of members and their corresponding details. The web application must implement the UI as specified in the provided Figma file. The list of members can be fetched from the provided GraphQL API.",
-    image: "/img/responsivetable.png",
-    github: { frontend: "https://github.com/nicoii-dev/qualification-exercise", backend: "" },
-    madeWith: ["react", "graphql", "typescript"],
-    type: "web",
-    link: "https://responsive-table-ten.vercel.app/",
+    link: "https://www.oasisdentalcallcenter.com/",
   },
 ];
 
 export default function Projects() {
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); } },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      id="projects"
-      ref={ref}
-      className={`transition-all duration-700 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
-    >
-      <div className="glass rounded-2xl p-8 sm:p-12">
-        <p className="section-tag">{`</> PROJECTS`}</p>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-10">
-          Featured <span className="text-gradient">Work</span>
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
-            <ProjectItem key={index} item={project} index={index} />
-          ))}
+    <Reveal as="section" id="projects" className="section-pad border-t border-border/60">
+      <div className="mb-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-8">
+        <div>
+          <p className="section-tag">{`</> PROJECTS`}</p>
+          <h2 className="text-[clamp(2.4rem,5.4vw,4.5rem)] font-bold leading-[.98] tracking-[-.045em]">
+            Selected <span className="text-heat">work</span>
+          </h2>
         </div>
+        <p className="max-w-[38ch] text-muted-foreground">A few products I&apos;ve designed, built, and shipped across web and mobile.</p>
       </div>
-    </section>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <ProjectItem key={project.name} item={project} index={index} />
+        ))}
+      </div>
+    </Reveal>
   );
 }

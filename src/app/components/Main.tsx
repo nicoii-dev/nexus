@@ -4,7 +4,7 @@ import Projects from "./Projects";
 
 export default function Main() {
   return (
-    <div className="max-w-5xl mx-auto px-6 pb-32 space-y-24">
+    <div className="wrap pb-24 sm:pb-32 space-y-0">
       <About />
       <Resume />
       <Projects />

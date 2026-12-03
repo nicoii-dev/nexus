@@ -73,12 +73,22 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(-10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        marquee: {
+          to: { transform: 'translateX(-50%)' },
+        },
+        'pulse-ring': {
+          '0%': { boxShadow: '0 0 0 0 rgba(99,102,241,0.45)' },
+          '70%': { boxShadow: '0 0 0 18px rgba(99,102,241,0)' },
+          '100%': { boxShadow: '0 0 0 0 rgba(99,102,241,0)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
         'fade-in': 'fade-in 0.6s ease-out forwards',
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
         'slide-down': 'slide-down 0.3s ease-out forwards',
+        marquee: 'marquee 32s linear infinite',
+        'pulse-ring': 'pulse-ring 2.8s ease-out infinite',
       }
     }
   },

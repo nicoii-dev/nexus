@@ -1,88 +1,92 @@
 "use client";
 
-import Link from "next/link";
-import { GoHomeFill, GoPerson, GoBriefcase, GoWorkflow } from "react-icons/go";
-import clsx from "clsx";
 import { useEffect, useState } from "react";
+import { GoArrowUpRight } from "react-icons/go";
 
 const navItems = [
-  { id: "hero", label: "Home", icon: GoHomeFill },
-  { id: "about", label: "About", icon: GoPerson },
-  { id: "resume", label: "Resume", icon: GoWorkflow },
-  { id: "projects", label: "Projects", icon: GoBriefcase },
+  { id: "about", label: "About" },
+  { id: "resume", label: "Resume" },
+  { id: "projects", label: "Projects" },
 ];
 
 export const NavBar = () => {
-  const [currentNav, setCurrentNav] = useState<string>("hero");
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-      const sections = document.querySelectorAll("section[id]");
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top >= 0 && rect.top <= 400) {
-          setCurrentNav(section.id);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <>
-      {/* Desktop sidebar */}
-      <nav className="hidden lg:fixed lg:inset-y-0 lg:flex lg:flex-col lg:items-center lg:justify-center lg:z-50 lg:left-8">
-        <div
-          className={clsx(
-            "flex flex-col gap-3 p-2 rounded-2xl transition-all duration-500",
-            scrolled ? "glass" : "glass"
-          )}
-        >
-          {navItems.map(({ id, label, icon: Icon }) => (
-            <Link
-              key={id}
-              href={`#${id}`}
-              onClick={() => setCurrentNav(id)}
-              className={clsx(
-                "relative group flex items-center justify-center w-11 h-11 rounded-xl transition-all duration-300",
-                currentNav === id
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-card"
-              )}
-            >
-              <Icon className="w-5 h-5" />
-              <span className="absolute left-full ml-4 px-3 py-1.5 rounded-lg glass text-xs font-medium whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">
-                {label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </nav>
+    <header
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        scrolled ? "border-border/80 bg-background/85 backdrop-blur-xl" : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+        <a href="#hero" className="font-mono text-sm font-semibold tracking-tight text-foreground">
+          <span className="text-muted-foreground">&lt;</span>
+          <span className="text-gradient">arjohn</span>
+          <span className="text-muted-foreground">/&gt;</span>
+        </a>
 
-      {/* Mobile bottom nav */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 lg:hidden">
-        <div className="flex items-center gap-2 px-3 py-2 rounded-2xl glass shadow-xl shadow-black/20">
-          {navItems.map(({ id, icon: Icon }) => (
-            <Link
-              key={id}
-              href={`#${id}`}
-              onClick={() => setCurrentNav(id)}
-              className={clsx(
-                "flex items-center justify-center w-11 h-11 rounded-xl transition-all duration-300",
-                currentNav === id
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <Icon className="w-5 h-5" />
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex list-none items-center gap-8">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a href="/Arjohn_Ely.pdf" download className="btn-primary hidden sm:inline-flex">
+            Resume <GoArrowUpRight className="h-4 w-4" />
+          </a>
+          <button
+            type="button"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground"
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">Menu</span>
+            <div className="space-y-1.5">
+              <span className={`block h-px w-5 bg-current transition ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+              <span className={`block h-px w-5 bg-current transition ${open ? "opacity-0" : ""}`} />
+              <span className={`block h-px w-5 bg-current transition ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+            </div>
+          </button>
         </div>
       </div>
-    </>
+
+      {open && (
+        <nav className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl">
+          <ul className="wrap flex flex-col py-4">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-sm text-muted-foreground hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-2">
+              <a href="/Arjohn_Ely.pdf" download className="btn-primary w-full">
+                Download Resume <GoArrowUpRight className="h-4 w-4" />
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 };
