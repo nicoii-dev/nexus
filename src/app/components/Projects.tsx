@@ -5,6 +5,16 @@ import { ItemInterface, ProjectItem } from "./ProjectsItem";
 
 const projects: ItemInterface[] = [
   {
+    name: "PeopleHub",
+    description:
+      "An HR platform for growing teams that brings employee records, attendance, leave, payroll, projects, and reports into a single role-based workspace with subscription plans.",
+    image: "/img/Peoplehub.jpg",
+    github: { frontend: "", backend: "" },
+    madeWith: ["next", "react", "typescript", "tailwind"],
+    type: "web",
+    link: "https://people-hub-opal.vercel.app/",
+  },
+  {
     name: "PhALGA Mobile",
     description:
       "A modern mobile platform for communities and organizations to explore events, access documents, and participate in discussions in one app.",
@@ -43,16 +53,6 @@ const projects: ItemInterface[] = [
     madeWith: ["react", "next", "graphql", "typescript"],
     type: "web",
     link: "https://joltpay.com.au/",
-  },
-  {
-    name: "Alumni App",
-    description:
-      "School-based tracer system for monitoring alumni career progress, with secure verification, job postings, and admin management.",
-    image: "/img/ustp.png",
-    github: { frontend: "https://github.com/nicoii-dev/ustp_alumni_react_web", backend: "https://github.com/nicoii-dev/ustp_alumni_laravel_api" },
-    madeWith: ["react", "laravel"],
-    type: "web",
-    link: "https://ustp-alumni-react-web.vercel.app//",
   },
   {
     name: "Oasis Dental Call Center",
