@@ -24,7 +24,7 @@ export default function Home() {
           />
 
           <div className="relative z-[1] wrap text-center">
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 py-1.5 text-xs tracking-wide text-muted-foreground backdrop-blur">
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 py-1.5 text-sm tracking-wide text-muted-foreground backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-secondary animate-pulse-glow" />
               Available for work
             </div>
@@ -35,7 +35,7 @@ export default function Home() {
               <span className="text-heat">for the real world.</span>
             </h1>
 
-            <p className="mx-auto mt-7 max-w-[52ch] text-[clamp(1.05rem,1.6vw,1.3rem)] text-muted-foreground">
+            <p className="mx-auto mt-7 max-w-[52ch] text-[clamp(1.15rem,1.8vw,1.5rem)] text-muted-foreground">
               I&apos;m <span className="text-foreground font-medium">Arjohn Ely</span>, a full stack developer crafting
               modern web and mobile products with React, Next.js, TypeScript, and Laravel.
             </p>
@@ -49,7 +49,7 @@ export default function Home() {
               </a>
             </div>
 
-            <ul className="mt-10 flex list-none flex-wrap justify-center gap-x-8 gap-y-3 text-[.95rem] text-muted-foreground">
+            <ul className="mt-10 flex list-none flex-wrap justify-center gap-x-8 gap-y-3 text-base text-muted-foreground">
               {assurances.map((a) => (
                 <li key={a} className="flex items-center gap-2.5">
                   <svg

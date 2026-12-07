@@ -27,7 +27,7 @@ export const NavBar = () => {
       }`}
     >
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
-        <a href="#hero" className="font-mono text-sm font-semibold tracking-tight text-foreground">
+        <a href="#hero" className="font-mono text-base font-semibold tracking-tight text-foreground">
           <span className="text-muted-foreground">&lt;</span>
           <span className="text-gradient">arjohn</span>
           <span className="text-muted-foreground">/&gt;</span>
@@ -37,7 +37,7 @@ export const NavBar = () => {
           <ul className="flex list-none items-center gap-8">
             {navItems.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <a href={`#${item.id}`} className="text-base text-muted-foreground transition-colors hover:text-foreground">
                   {item.label}
                 </a>
               </li>
@@ -73,7 +73,7 @@ export const NavBar = () => {
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-sm text-muted-foreground hover:text-foreground"
+                  className="block py-3 text-base text-muted-foreground hover:text-foreground"
                 >
                   {item.label}
                 </a>

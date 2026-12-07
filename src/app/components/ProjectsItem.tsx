@@ -33,7 +33,7 @@ export const ProjectItem = ({ item, index }: ProjectInterface) => {
         <div className="absolute inset-0 bg-primary/0 transition-colors duration-500 group-hover:bg-primary/5" />
 
         <div className="absolute left-4 top-4">
-          <span className="rounded-full border border-border/70 bg-background/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[.16em] text-muted-foreground backdrop-blur">
+          <span className="rounded-full border border-border/70 bg-background/70 px-3 py-1 font-mono text-sm uppercase tracking-[.16em] text-muted-foreground backdrop-blur">
             {item.type}
           </span>
         </div>
@@ -41,37 +41,37 @@ export const ProjectItem = ({ item, index }: ProjectInterface) => {
         <Link
           href={item.link}
           target="_blank"
-          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-foreground opacity-0 backdrop-blur transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100 hover:border-primary/40"
+          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-sm font-medium text-foreground opacity-0 backdrop-blur transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100 hover:border-primary/40"
         >
-          {item.type === "mobile" ? "App" : "Live"} <GoArrowUpRight className="h-3.5 w-3.5" />
+          {item.type === "mobile" ? "App" : "Live"} <GoArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
 
       <div className="p-6">
         <div className="mb-3 flex flex-wrap gap-2">
           {item.madeWith.map((tech) => (
-            <span key={tech} className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/40 px-2.5 py-1 text-[11px] text-muted-foreground">
-              <span className="h-3.5 w-3.5">{Icon(tech)}</span>
+            <span key={tech} className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/40 px-2.5 py-1 text-sm text-muted-foreground">
+              <span className="h-4 w-4">{Icon(tech)}</span>
               {tech}
             </span>
           ))}
         </div>
 
-        <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+        <h3 className="text-2xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
           {item.name}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-3">{item.description}</p>
+        <p className="mt-2 text-base leading-relaxed text-muted-foreground line-clamp-3">{item.description}</p>
 
         {(item.github.frontend || item.github.backend) && (
           <div className="mt-5 flex items-center gap-4 border-t border-border/60 pt-4">
             {item.github.frontend && (
-              <Link href={item.github.frontend} target="_blank" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                <GoRepo className="h-4 w-4" /> Frontend
+              <Link href={item.github.frontend} target="_blank" className="inline-flex items-center gap-1.5 text-base text-muted-foreground hover:text-foreground transition-colors">
+                <GoRepo className="h-5 w-5" /> Frontend
               </Link>
             )}
             {item.github.backend && (
-              <Link href={item.github.backend} target="_blank" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                <GoRepo className="h-4 w-4" /> Backend
+              <Link href={item.github.backend} target="_blank" className="inline-flex items-center gap-1.5 text-base text-muted-foreground hover:text-foreground transition-colors">
+                <GoRepo className="h-5 w-5" /> Backend
               </Link>
             )}
           </div>

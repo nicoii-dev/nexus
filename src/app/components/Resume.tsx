@@ -99,19 +99,19 @@ export default function Resume() {
             return (
               <article key={idx} className="relative pl-14">
                 <div className="absolute left-0 top-1 grid h-10 w-10 place-items-center rounded-xl border border-border/70 bg-card/80 backdrop-blur">
-                  <Icon className="h-4 w-4 text-primary" />
+                  <Icon className="h-5 w-5 text-primary" />
                 </div>
                 <div className="glass rounded-2xl p-6 transition-all duration-300 hover:border-primary/25 hover:-translate-y-0.5">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between mb-2">
                     <div>
-                      <h3 className="font-semibold text-foreground">
+                      <h3 className="text-lg sm:text-xl font-semibold text-foreground">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground">
                         {item.subtitle}
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 self-start rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs text-primary">
+                    <span className="inline-flex shrink-0 self-start rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-sm text-primary">
                       {item.period}
                     </span>
                   </div>
@@ -120,7 +120,7 @@ export default function Resume() {
                       {item.details.map((d, i) => (
                         <li
                           key={i}
-                          className="flex gap-2 text-sm text-muted-foreground leading-relaxed"
+                          className="flex gap-2 text-base text-muted-foreground leading-relaxed"
                         >
                           <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
                           {d}

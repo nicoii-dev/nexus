@@ -33,26 +33,26 @@ export default function About() {
             <br />
             <span className="text-heat">products that last.</span>
           </h2>
-          <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
+          <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
             I build robust, scalable web and mobile applications. My stack centers on React, Next.js, and TypeScript for
             polished frontends, React Native for mobile, and Laravel/Node.js for reliable backend systems.
           </p>
-          <p className="mt-4 max-w-2xl text-muted-foreground/85 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground/85 leading-relaxed">
             I care about clean architecture, performance, and user experience - turning business requirements into
             maintainable products that feel great to use.
           </p>
 
           <div className="mt-10">
-            <p className="text-xs text-muted-foreground tracking-[0.2em] uppercase mb-4">Technologies</p>
+            <p className="text-sm text-muted-foreground tracking-[0.2em] uppercase mb-4">Technologies</p>
             <div className="flex flex-wrap gap-3">
               {skills.map(({ name, icon, href }) => (
                 <Link
                   key={name}
                   href={href}
                   target="_blank"
-                  className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-4 py-2 text-sm text-muted-foreground transition-all duration-200 hover:border-primary/40 hover:text-foreground hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-4 py-2 text-base text-muted-foreground transition-all duration-200 hover:border-primary/40 hover:text-foreground hover:-translate-y-0.5"
                 >
-                  <span className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors">{Icon(icon)}</span>
+                  <span className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors">{Icon(icon)}</span>
                   {name}
                 </Link>
               ))}
@@ -67,7 +67,7 @@ export default function About() {
               className={`glass rounded-2xl p-6 transition-all duration-300 hover:border-primary/30 hover:-translate-y-1 ${i % 2 === 1 ? "lg:translate-y-6" : ""}`}
             >
               <div className="text-3xl sm:text-4xl font-bold tracking-tight text-gradient mb-2">{s.value}</div>
-              <div className="text-xs text-muted-foreground uppercase tracking-wider">{s.label}</div>
+              <div className="text-sm text-muted-foreground uppercase tracking-wider">{s.label}</div>
             </div>
           ))}
         </div>

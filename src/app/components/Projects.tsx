@@ -76,7 +76,7 @@ export default function Projects() {
             Selected <span className="text-heat">work</span>
           </h2>
         </div>
-        <p className="max-w-[38ch] text-muted-foreground">A few products I&apos;ve designed, built, and shipped across web and mobile.</p>
+        <p className="max-w-[38ch] text-lg text-muted-foreground">A few products I&apos;ve designed, built, and shipped across web and mobile.</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
