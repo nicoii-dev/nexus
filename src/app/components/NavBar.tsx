@@ -46,7 +46,7 @@ export const NavBar = () => {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href="/Arjohn_Ely.pdf" download className="btn-primary hidden sm:inline-flex">
+          <a href="/ArjohnEly.pdf" download className="btn-primary hidden sm:inline-flex">
             Resume <GoArrowUpRight className="h-4 w-4" />
           </a>
           <button
@@ -80,7 +80,7 @@ export const NavBar = () => {
               </li>
             ))}
             <li className="pt-2">
-              <a href="/Arjohn_Ely.pdf" download className="btn-primary w-full">
+              <a href="/ArjohnEly.pdf" download className="btn-primary w-full">
                 Download Resume <GoArrowUpRight className="h-4 w-4" />
               </a>
             </li>
