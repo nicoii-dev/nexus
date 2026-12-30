@@ -38,13 +38,15 @@ export const ProjectItem = ({ item, index }: ProjectInterface) => {
           </span>
         </div>
 
-        <Link
-          href={item.link}
-          target="_blank"
-          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-sm font-medium text-foreground opacity-0 backdrop-blur transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100 hover:border-primary/40"
-        >
-          {item.type === "mobile" ? "App" : "Live"} <GoArrowUpRight className="h-4 w-4" />
-        </Link>
+        {item.link && item.link !== "#" && (
+          <Link
+            href={item.link}
+            target="_blank"
+            className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-sm font-medium text-foreground opacity-0 backdrop-blur transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100 hover:border-primary/40"
+          >
+            {item.type === "mobile" ? "App" : "Live"} <GoArrowUpRight className="h-4 w-4" />
+          </Link>
+        )}
       </div>
 
       <div className="p-6">

@@ -5,6 +5,16 @@ import { ItemInterface, ProjectItem } from "./ProjectsItem";
 
 const projects: ItemInterface[] = [
   {
+    name: "Primacy",
+    description:
+      "Primacy Medica Dialysis Center provides standard hemodialysis and HDF dialysis in freestanding clinics serving Cagayan de Oro City and Misamis Oriental. Find the branch nearest you and contact them directly.",
+    image: "/img/primacy.png",
+    github: { frontend: "", backend: "" },
+    madeWith: ["next", "react", "typescript", "tailwind"],
+    type: "web",
+    link: "https://primacy-medica-web.vercel.app/",
+  },
+  {
     name: "PeopleHub",
     description:
       "An HR platform for growing teams that brings employee records, attendance, leave, payroll, projects, and reports into a single role-based workspace with subscription plans.",
